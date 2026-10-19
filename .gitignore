@@ -4,3 +4,12 @@ node_modules/
 .vscode/
 .idea/
 dist/
+
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+pnpm-debug.log*

@@ -129,3 +129,23 @@ Truy cập trình duyệt: **`http://localhost:8080`**
 
 Phát triển và duy trì bởi **[Phong Đặng](https://phongdang.io.vn)** © 2025–2026.  
 Phát hành theo giấy phép [MIT License](LICENSE).
+
+
+## Hono trên Cloudflare Workers
+
+Worker HTTP dùng Hono tại `worker/index.mjs`. File tĩnh được Cloudflare phục vụ
+trực tiếp; chỉ đường dẫn động mới chạy Worker. Mỗi project deploy độc lập.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build
+pnpm dev:worker     # thử Worker và assets trên máy
+pnpm check:worker   # bundle thử, không publish
+pnpm run deploy         # Wrangler tự build một lần trước khi deploy
+```
+
+Health của Worker: `/api/health`. Giữ `pnpm dev` cho workflow frontend hiện có.
+Cấu hình domains và bindings nằm trong `wrangler.jsonc`; secrets dùng
+`pnpm exec wrangler secret put TEN_SECRET`, không đưa vào file assets.
+
+`pnpm build` chỉ copy danh sách file public sang `dist/`, tránh upload mã Worker, cấu hình và dependencies.
